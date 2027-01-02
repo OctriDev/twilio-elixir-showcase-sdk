@@ -54,7 +54,8 @@ defmodule OctridevTwilio.BehaviorTest do
   defp client(item, respond, options) do
     base_url = if item["probe"] == "default-base-url", do: [], else: [base_url: @fixture["baseUrl"]]
 
-    settings = [headers: @fixture["authHeaders"], account_sid_auth_token: {"behavior-user", "behavior-password"}] ++ base_url
+    settings =
+      [headers: @fixture["authHeaders"], account_sid_auth_token: {"behavior-user", "behavior-password"}] ++ base_url
 
     OctridevTwilio.new(settings ++ options ++ [http_client: {StubHTTP, respond: respond}])
   end

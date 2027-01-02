@@ -66,7 +66,8 @@ defmodule OctridevTwilio.Internal.Transport do
       {:error,
        %{
          error
-         | advice: "The request carried no credential. Set :account_sid_auth_token, or TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN in the environment."
+         | advice:
+             "The request carried no credential. Set :account_sid_auth_token, or TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN in the environment."
        }}
     else
       _signed_or_elsewhere -> {:error, error}
